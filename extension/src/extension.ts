@@ -12,6 +12,7 @@ import { LanguageClient, LanguageClientOptions, ServerOptions, Definition, Trans
 import * as vscode from 'vscode';
 import { WorkspaceFolder, DebugConfiguration, ProviderResult, CancellationToken } from 'vscode';
 import { ASDebugSession } from './debug';
+import { registerAuthorityHighlighting } from './authority_highlight';
 import * as Net from 'net';
 import { ClientRequest } from 'http';
 
@@ -182,6 +183,10 @@ export function activate(context: ExtensionContext) {
                 vscode.debug.activeDebugSession.customRequest("angelscript/stopPIE");
         });
     context.subscriptions.push(stopPIE);
+
+    // Highlight the body of authority functions (eg UFUNCTION(Server)) and the block of
+    // statements that check for authority (eg if (HasAuthority()) { ... }).
+    registerAuthorityHighlighting(context);
 
     console.log("Done activating angelscript extension");
 
