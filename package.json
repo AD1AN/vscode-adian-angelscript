@@ -460,6 +460,37 @@
                             }
                         }
                     }
+                },
+                "UnrealAngelscript.authorityHighlight.enable": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Highlight code that runs with authority with a yellow background, ie the body of functions with an authority specifier (eg UFUNCTION(Server)) and the block of statements that check for authority (eg if (HasAuthority()) { ... })."
+                },
+                "UnrealAngelscript.authorityHighlight.color": {
+                    "type": "string",
+                    "default": "rgba(255, 235, 59, 0.05)",
+                    "description": "Background color used to highlight authority code regions, also used for the marks on the minimap."
+                },
+                "UnrealAngelscript.authorityHighlight.functionSpecifiers": {
+                    "type": "array",
+                    "default": [
+                        "Server",
+                        "BlueprintAuthorityOnly"
+                    ],
+                    "description": "UFUNCTION specifiers whose function bodies are highlighted as authority code (eg Server, BlueprintAuthorityOnly, NetMulticast).",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "UnrealAngelscript.authorityHighlight.conditionFunctions": {
+                    "type": "array",
+                    "default": [
+                        "HasAuthority"
+                    ],
+                    "description": "Functions whose check statement blocks are highlighted as authority code (eg if (HasAuthority()) { ... }).",
+                    "items": {
+                        "type": "string"
+                    }
                 }
             }
         },
